@@ -1,3 +1,4 @@
+// v0.0.1
 //! Process struct and table trait implementations.
 //!
 //! `Process` is the address-space owner. It implements all four traits
@@ -55,11 +56,11 @@ pub struct Process {
     /// 0 for kernel processes (no address space switch).
     pub cr3: u64,
 
-    pub state:  pincer::SpinMutex<ProcessState>,
-    pub flags:  pincer::SpinMutex<ProcessFlags>,
+    pub state:  pincer::psync::SpinMutex<ProcessState>,
+    pub flags:  pincer::psync::SpinMutex<ProcessFlags>,
 
     #[cfg(feature = "alloc")]
-    pub threads: pincer::SpinMutex<Vec<Thread>>,
+    pub threads: pincer::psync::SpinMutex<Vec<Thread>>,
 
     pub exit_code: core::sync::atomic::AtomicI32,
 }
@@ -120,9 +121,9 @@ impl Process {
             id:         ProcessId::INVALID, // stamped by insert
             generation: AtomicU64::new(0),  // stamped by insert
             cr3:        0,
-            state:      pincer::SpinMutex::new(ProcessState::Created),
-            flags:      pincer::SpinMutex::new(ProcessFlags::KERNEL_PROCESS),
-            threads:    pincer::SpinMutex::new(Vec::new()),
+            state:      pincer::psync::SpinMutex::new(ProcessState::Created),
+            flags:      pincer::psync::SpinMutex::new(ProcessFlags::KERNEL_PROCESS),
+            threads:    pincer::psync::SpinMutex::new(Vec::new()),
             exit_code:  core::sync::atomic::AtomicI32::new(0),
         }
     }
@@ -134,9 +135,9 @@ impl Process {
             id:         ProcessId::INVALID,
             generation: AtomicU64::new(0),
             cr3,
-            state:      pincer::SpinMutex::new(ProcessState::Created),
-            flags:      pincer::SpinMutex::new(ProcessFlags::empty()),
-            threads:    pincer::SpinMutex::new(Vec::new()),
+            state:      pincer::psync::SpinMutex::new(ProcessState::Created),
+            flags:      pincer::psync::SpinMutex::new(ProcessFlags::empty()),
+            threads:    pincer::psync::SpinMutex::new(Vec::new()),
             exit_code:  core::sync::atomic::AtomicI32::new(0),
         }
     }

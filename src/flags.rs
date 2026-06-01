@@ -1,3 +1,4 @@
+// v0.0.1
 // src/flags.rs
 use bitflags::bitflags;
 

@@ -1,3 +1,4 @@
+// v0.0.1
 //! # `seastar::table` — Generation-tagged process table
 //!
 //! Provides O(1) kernel-internal pointer lookup via `ProcessRef<T>` and
@@ -41,7 +42,7 @@ use core::{
     ptr::NonNull,
     sync::atomic::{AtomicU64, Ordering},
 };
-use pincer::{IrqControl, IrqMutex};
+use pincer::psync::{IrqControl, IrqMutex};
 
 // ── Pid ───────────────────────────────────────────────────────────────────────
 
@@ -292,7 +293,7 @@ where
     /// - The PID counter has saturated at `u64::MAX` (academic).
     pub fn insert(&self, process: T) -> Option<(Pid, ProcessRef<T>)> {
         // 1. Allocate outside the lock — slab has its own internal mutex.
-        let ptr = self.allocator.alloc()?;
+        let mut ptr = self.allocator.alloc()?;
 
         // 2. Issue PID before taking the index lock.
         //    Saturating: at u64::MAX we stop rather than wrap and collide.

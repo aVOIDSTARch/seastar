@@ -1,3 +1,4 @@
+// v0.0.1
 //! # seastar — Process, Thread, and Context Data Models
 //!
 //! Pure data crate. No hardware access, no context switching, no scheduling

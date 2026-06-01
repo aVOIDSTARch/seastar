@@ -1,3 +1,4 @@
+// v0.0.1
 // src/state.rs
 
 /// The lifecycle state of a process.

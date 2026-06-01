@@ -1,3 +1,4 @@
+// v0.0.1
 // src/stack.rs
 
 /// Default kernel stack size per thread: 16 KiB.
